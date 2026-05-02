@@ -11,3 +11,67 @@ app.get("/test-log", async (req, res) => {
 
   res.send("Log sent");
 });
+# Stage 1
+
+## APIs
+
+### GET /notifications
+Response:
+{
+  id,
+  type,
+  message,
+  timestamp
+}
+
+### POST /notifications/read
+Body:
+{
+  notificationId
+}
+
+---
+
+# Stage 2
+
+## DB: PostgreSQL
+
+Table:
+notifications(id, userId, type, message, isRead, createdAt)
+
+---
+
+# Stage 3
+
+Problem:
+- Query slow due to no index
+
+Fix:
+CREATE INDEX idx_user_read ON notifications(studentID, isRead);
+
+---
+
+# Stage 4
+
+Solution:
+- Use caching (Redis)
+- Pagination
+
+---
+
+# Stage 5
+
+Problem:
+- Email failure breaks flow
+
+Fix:
+- Use queue (Kafka)
+- Retry mechanism
+
+---
+
+# Stage 6
+
+Approach:
+- Sort by (impact weight + recency)
+- Return top 10

@@ -9,7 +9,6 @@ app.get("/", (req, res) => {
   res.send("Backend running");
 });
 
-// ✅ THIS ROUTE MUST EXIST
 app.get("/test-log", async (req, res) => {
   await Log(
     "backend",
@@ -24,4 +23,10 @@ app.get("/test-log", async (req, res) => {
 
 app.listen(3000, () => {
   console.log("Server running on port 3000");
+});
+const runScheduler = require("./vehicle_maintenance_scheduler");
+
+app.get("/run-scheduler", async (req, res) => {
+  await runScheduler();
+  res.send("Scheduler executed");
 });
